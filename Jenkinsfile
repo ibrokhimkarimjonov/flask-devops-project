@@ -5,6 +5,7 @@ pipeline {
         IMAGE_NAME = "flask-devops-app"
         CONTAINER_NAME = "flask-devops-app"
         APP_PORT = "5000"
+        PATH = "/Applications/Docker.app/Contents/Resources/bin:${env.PATH}"
     }
 
     stages {
