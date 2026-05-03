@@ -42,7 +42,7 @@ flask-devops-project/
 ### Run with Docker Compose
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/flask-devops-project.git
+git clone https://github.com/ibrokhimkarimjonov/flask-devops-project.git
 cd flask-devops-project
 
 docker-compose up --build -d
