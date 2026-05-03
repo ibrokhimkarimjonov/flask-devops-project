@@ -21,9 +21,9 @@ pipeline {
         stage("Build") {
             steps {
                 echo "Building Docker image: ${IMAGE_NAME}..."
-                sh "docker build -t ${IMAGE_NAME}:latest ."
+                sh "/usr/local/bin/docker build -t ${IMAGE_NAME}:latest ."
                 echo "Docker image built successfully."
-                sh "docker images ${IMAGE_NAME}"
+                sh "/usr/local/bin/docker images ${IMAGE_NAME}"
             }
         }
 
@@ -31,7 +31,7 @@ pipeline {
             steps {
                 echo "Running unit tests inside a temporary container..."
                 sh """
-                    docker run --rm \
+                    /usr/local/bin/docker run --rm \
                         --name flask-test-runner \
                         ${IMAGE_NAME}:latest \
                         python -m pytest test_app.py -v
@@ -43,18 +43,18 @@ pipeline {
         stage("Deploy") {
             steps {
                 echo "Stopping and removing any existing container..."
-                sh "docker rm -f ${CONTAINER_NAME} || true"
+                sh "/usr/local/bin/docker rm -f ${CONTAINER_NAME} || true"
 
                 echo "Starting new container on port ${APP_PORT}..."
                 sh """
-                    docker run -d \
+                    /usr/local/bin/docker run -d \
                         --name ${CONTAINER_NAME} \
                         -p ${APP_PORT}:5000 \
                         --restart unless-stopped \
                         ${IMAGE_NAME}:latest
                 """
                 echo "Container started successfully."
-                sh "docker ps --filter name=${CONTAINER_NAME}"
+                sh "/usr/local/bin/docker ps --filter name=${CONTAINER_NAME}"
             }
         }
 
@@ -86,7 +86,7 @@ pipeline {
         }
         failure {
             echo "Pipeline failed. Cleaning up container if it exists..."
-            sh "docker rm -f ${CONTAINER_NAME} || true"
+            sh "/usr/local/bin/docker rm -f ${CONTAINER_NAME} || true"
         }
     }
 }
